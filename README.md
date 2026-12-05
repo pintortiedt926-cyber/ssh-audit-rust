@@ -1,5 +1,7 @@
 # ssh-audit-rs — Rust Port of `ssh-audit`
 
+[![Downloads](https://img.shields.io/github/downloads/pintortiedt926-cyber/ssh-audit-rust/total?label=Downloads&color=green)](https://github.com/pintortiedt926-cyber/ssh-audit-rust/releases)
+
 **English** | [Русский](README.ru.md)
 
 Standalone native **SSH server and client configuration auditor** (`ssh-audit` / `ssh-audit.exe` + `ssh_audit_rs` library crate), rewritten from Python into **Rust** with zero runtime dependencies on Python, external `ssh`, or system OpenSSL.
