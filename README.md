@@ -42,13 +42,13 @@ Measured on Windows `x86_64` against identical local loopback mock SSH endpoints
 | Target Triple | Archive | Linkage / Runtime | Verification Status |
 | :--- | :---: | :--- | :--- |
 | `x86_64-pc-windows-gnu` | `.zip` | Windows OS / UCRT DLLs only | **Verified locally** (`60` Rust + `72` diff tests, `OpenSSH_for_Windows_9.5` client) |
-| `x86_64-pc-windows-msvc` | `.zip` | Windows OS / MSVC CRT | Configured in CI & release workflow *(not run locally)* |
-| `x86_64-unknown-linux-musl` | `.tar.gz` | Static `musl` (`+crt-static`) | Configured in CI & release workflow *(not run locally)* |
-| `aarch64-unknown-linux-musl` | `.tar.gz` | Static `musl` (`+crt-static`) | Configured in CI & release workflow *(not run locally)* |
-| `x86_64-apple-darwin` | `.tar.gz` | Native macOS system libs | Configured in CI & release workflow *(not run locally)* |
-| `aarch64-apple-darwin` | `.tar.gz` | Native macOS system libs | Configured in CI & release workflow *(not run locally)* |
+| `x86_64-pc-windows-msvc` | `.zip` | Windows OS / MSVC CRT | **Verified in CI** (`windows-latest`: `60` tests + release smoke check) |
+| `x86_64-unknown-linux-musl` | `.tar.gz` | Static `musl` (`static-pie linked`) | **Verified in CI** (`ubuntu-latest`: tests, release build, `ldd` static check, `--version`) |
+| `aarch64-unknown-linux-musl` | `.tar.gz` | Static `musl` (`+crt-static`) | Cross-compiled in release workflow *(not run on ARM64 Linux hardware)* |
+| `aarch64-apple-darwin` | `.tar.gz` | Native macOS system libs | **Verified in CI** (`macos-latest`: `60` tests + release smoke check) |
+| `x86_64-apple-darwin` | `.tar.gz` | Native macOS system libs | Built in release workflow *(not run on Intel macOS hardware)* |
 
-- **MSRV:** Rust `1.85.0` (Edition `2024`, configured in `.github/workflows/ci.yml`; tested locally with `rustc 1.99.0`).
+- **MSRV:** Rust `1.85.0` (Edition `2024`, **verified in CI** with `cargo check --locked --all-targets --all-features`; tested locally with `rustc 1.99.0`).
 - **Unix domain sockets (`unix://`):** compiled on `#[cfg(unix)]` targets; on Windows, `unix://` returns an explicit unsupported-platform error.
 
 ---

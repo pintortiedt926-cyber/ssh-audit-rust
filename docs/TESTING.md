@@ -24,6 +24,18 @@
 | Binary local-path scan (`target/release/ssh-audit.exe`) | **PASS** — **`0` matches** for local user/workspace paths |
 | Publishable source & docs privacy scan (70 files, Unicode `\b`) | **PASS** — **`0` leaks** (secrets, private keys, private IPv4s, local paths) |
 
+### GitHub Actions CI (`run 47499375969`, commit `7fb5528`)
+
+| Job | Runner / Toolchain | Result |
+| :--- | :--- | :--- |
+| `Format & Clippy` | `ubuntu-latest` (`stable`) | **PASS** |
+| `Test (ubuntu-latest)` | `ubuntu-latest` (`cargo test` + release + smoke check) | **PASS** |
+| `Test (windows-latest)` | `windows-latest` MSVC (`cargo test` + release + smoke check) | **PASS** |
+| `Test (macos-latest)` | `macos-latest` ARM64 (`cargo test` + release + smoke check) | **PASS** |
+| `MSRV Check (1.85)` | `ubuntu-latest` (`rustc 1.85.0`) | **PASS** |
+| `Static Linux musl (x86_64)` | `ubuntu-latest` (`static-pie linked`, `ldd` statically linked, `--version`) | **PASS** |
+| `Dependency Security Audit` | `ubuntu-latest` (`rustsec/audit-check@v2`) | **PASS** |
+
 ---
 
 ## 2. Automated Rust Test Breakdown (`60` Tests)

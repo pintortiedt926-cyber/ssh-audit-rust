@@ -42,13 +42,13 @@
 | Target Triple | Архив | Линковка / runtime | Статус проверки |
 | :--- | :---: | :--- | :--- |
 | `x86_64-pc-windows-gnu` | `.zip` | Только системные Windows / UCRT DLL | **Проверено локально** (`60` Rust + `72` diff-тестов, клиент `OpenSSH_for_Windows_9.5`) |
-| `x86_64-pc-windows-msvc` | `.zip` | Системные Windows / MSVC CRT | Настроено в CI и release workflow *(локально не запускалось)* |
-| `x86_64-unknown-linux-musl` | `.tar.gz` | Статический `musl` (`+crt-static`) | Настроено в CI и release workflow *(локально не запускалось)* |
-| `aarch64-unknown-linux-musl` | `.tar.gz` | Статический `musl` (`+crt-static`) | Настроено в CI и release workflow *(локально не запускалось)* |
-| `x86_64-apple-darwin` | `.tar.gz` | Системные библиотеки macOS | Настроено в CI и release workflow *(локально не запускалось)* |
-| `aarch64-apple-darwin` | `.tar.gz` | Системные библиотеки macOS | Настроено в CI и release workflow *(локально не запускалось)* |
+| `x86_64-pc-windows-msvc` | `.zip` | Системные Windows / MSVC CRT | **Проверено в CI** (`windows-latest`: `60` тестов + release smoke check) |
+| `x86_64-unknown-linux-musl` | `.tar.gz` | Статический `musl` (`static-pie linked`) | **Проверено в CI** (`ubuntu-latest`: тесты, release-сборка, `ldd`, `--version`) |
+| `aarch64-unknown-linux-musl` | `.tar.gz` | Статический `musl` (`+crt-static`) | Кросс-сборка в release workflow *(без запуска на ARM64 Linux)* |
+| `aarch64-apple-darwin` | `.tar.gz` | Системные библиотеки macOS | **Проверено в CI** (`macos-latest`: `60` тестов + release smoke check) |
+| `x86_64-apple-darwin` | `.tar.gz` | Системные библиотеки macOS | Сборка в release workflow *(без запуска на Intel macOS)* |
 
-- **MSRV:** Rust `1.85.0` (Edition `2024`, указано в `.github/workflows/ci.yml`; локально проверено на `rustc 1.99.0`).
+- **MSRV:** Rust `1.85.0` (Edition `2024`, **проверено в CI** через `cargo check --locked --all-targets --all-features`; локально проверено на `rustc 1.99.0`).
 - **Unix domain sockets (`unix://`):** поддерживаются на `#[cfg(unix)]`; на Windows возвращается явная ошибка неподдерживаемой ОС.
 
 ---

@@ -26,16 +26,14 @@
 
 ---
 
-## 2. Unverified Platforms & Runtime Gaps
+## 2. Platform Verification & Runtime Gaps
 
-Only **Windows `x86_64` (`stable-x86_64-pc-windows-gnu`, `rustc 1.99.0`)** has been compiled and executed locally. The following are wired into `.github/workflows/ci.yml` and `.github/workflows/release.yml` but have **not** yet been run locally:
+Verified via local Windows `x86_64` (`stable-x86_64-pc-windows-gnu`, `rustc 1.99.0`) and GitHub Actions CI (`ubuntu-latest`, `macos-latest` ARM64, `windows-latest` MSVC, MSRV `1.85.0`, static-pie `x86_64-unknown-linux-musl`). The following have **not** yet been executed natively on target hardware or against live daemons:
 
-- `x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl` static Linux builds
-- `x86_64-apple-darwin` and `aarch64-apple-darwin` macOS builds
-- `x86_64-pc-windows-msvc` MSVC build
-- Compilation directly on the declared MSRV `1.85.0`
-- Live Unix domain socket (`unix://`, `AF_UNIX`) runtime execution on Linux/macOS (code compiles under `#[cfg(unix)]`; Windows returns an explicit unsupported-OS error)
-- Live local `sshd` and Dropbear server daemon audits (verified locally against mock TCP endpoints, loopback SOCKS5 proxy, and real `OpenSSH_for_Windows_9.5` `ssh.exe` client)
+- `aarch64-unknown-linux-musl` static binary (cross-compiled in `.github/workflows/release.yml`, not executed on ARM64 Linux hardware)
+- `x86_64-apple-darwin` binary (cross-compiled in `.github/workflows/release.yml`, not executed on Intel macOS hardware)
+- Live Unix domain socket (`unix://`, `AF_UNIX`) runtime connection test on Linux/macOS (compiles cleanly on Linux/macOS CI; Windows returns an explicit unsupported-OS error)
+- Live local `sshd` and Dropbear server daemon audits (verified against mock TCP endpoints, loopback SOCKS5 proxy, and real `OpenSSH_for_Windows_9.5` `ssh.exe` client)
 
 ---
 
