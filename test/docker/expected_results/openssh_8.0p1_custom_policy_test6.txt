@@ -1,3 +1,0 @@
-Host:   localhost:2222
-Policy: Docker policy: test6 (version 1)
-Result: [0;32m✔ Passed[0m

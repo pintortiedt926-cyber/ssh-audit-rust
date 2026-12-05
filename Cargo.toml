@@ -1,0 +1,52 @@
+[package]
+name = "ssh-audit-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+description = "Independent native Rust port of ssh-audit for safe SSH server and client configuration auditing"
+readme = "README.md"
+keywords = ["ssh", "security", "audit", "cryptography", "cli"]
+categories = ["command-line-utilities", "network-programming"]
+
+[lib]
+name = "ssh_audit_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ssh-audit"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.22"
+clap = { version = "4.5", features = ["std", "help", "usage", "error-context", "suggestions", "wrap_help"], default-features = false }
+getrandom = "0.4"
+idna = "1.0"
+jiff = { version = "1.1", default-features = false, features = ["std", "tz-system", "tzdb-bundle-platform", "tzdb-zoneinfo"] }
+md-5 = "0.10"
+num-bigint = { version = "0.4", default-features = false, features = ["std"] }
+regex = { version = "1.11", default-features = false, features = ["std", "perf", "unicode-case", "unicode-perl"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+socket2 = { version = "0.6", features = ["all"] }
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["rt-multi-thread", "net", "time", "io-util", "sync", "signal", "macros"] }
+x25519-dalek = { version = "3.0", default-features = false, features = ["static_secrets"] }
+
+[target.'cfg(windows)'.dependencies]
+enable-ansi-support = "0.3"
+
+[dev-dependencies]
+proptest = "1.6"
+tempfile = "3.15"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "forbid"

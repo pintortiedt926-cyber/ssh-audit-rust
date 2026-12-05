@@ -1,0 +1,141 @@
+name: Release Artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release version label (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-musl
+            bin_name: ssh-audit
+            archive_ext: tar.gz
+            rustflags: "-C target-feature=+crt-static"
+            apt_pkg: musl-tools
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-musl
+            bin_name: ssh-audit
+            archive_ext: tar.gz
+            rustflags: "-C target-feature=+crt-static -C linker=aarch64-linux-gnu-gcc"
+            apt_pkg: gcc-aarch64-linux-gnu
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            bin_name: ssh-audit
+            archive_ext: tar.gz
+            rustflags: ""
+            apt_pkg: ""
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            bin_name: ssh-audit
+            archive_ext: tar.gz
+            rustflags: ""
+            apt_pkg: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            bin_name: ssh-audit.exe
+            archive_ext: zip
+            rustflags: ""
+            apt_pkg: ""
+
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Linux cross/musl linker
+        if: matrix.apt_pkg != ''
+        run: sudo apt-get update && sudo apt-get install -y ${{ matrix.apt_pkg }}
+
+      - name: Build release binary (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          export RUSTFLAGS="${{ matrix.rustflags }} --remap-path-prefix=${PWD}=. --remap-path-prefix=${HOME}/.cargo=/cargo --remap-path-prefix=${HOME}/.rustup=/rustup"
+          cargo build --locked --release --target ${{ matrix.target }}
+
+      - name: Build release binary (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:RUSTFLAGS = "--remap-path-prefix=${PWD}=. --remap-path-prefix=${env:USERPROFILE}\.cargo=/cargo --remap-path-prefix=${env:USERPROFILE}\.rustup=/rustup"
+          cargo build --locked --release --target ${{ matrix.target }}
+
+      - name: Inspect runtime dependencies (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          file "target/${{ matrix.target }}/release/${{ matrix.bin_name }}"
+          ldd "target/${{ matrix.target }}/release/${{ matrix.bin_name }}" 2>&1 || true
+
+      - name: Inspect runtime dependencies (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: otool -L "target/${{ matrix.target }}/release/${{ matrix.bin_name }}"
+
+      - name: Package release archive (Unix)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            VERSION="${{ inputs.tag }}"
+          fi
+          STAGE="ssh-audit-rs-${VERSION}-${{ matrix.target }}"
+          mkdir -p "dist/${STAGE}"
+          cp "target/${{ matrix.target }}/release/${{ matrix.bin_name }}" "dist/${STAGE}/"
+          cp LICENSE README.md README.ru.md UPSTREAM.md docs/ssh-audit.1 "dist/${STAGE}/"
+          tar -C dist -czf "dist/${STAGE}.tar.gz" "${STAGE}"
+          rm -rf "dist/${STAGE}"
+
+      - name: Package release archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { $env:GITHUB_REF_NAME }
+          $stage = "ssh-audit-rs-${version}-${{ matrix.target }}"
+          New-Item -ItemType Directory -Force -Path "dist\${stage}" | Out-Null
+          Copy-Item "target\${{ matrix.target }}\release\${{ matrix.bin_name }}" "dist\${stage}\"
+          Copy-Item LICENSE, README.md, README.ru.md, UPSTREAM.md, docs\ssh-audit.1 "dist\${stage}\"
+          Compress-Archive -Path "dist\${stage}" -DestinationPath "dist\${stage}.zip" -Force
+          Remove-Item -Recurse -Force "dist\${stage}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: dist/*
+
+  checksums:
+    name: Generate SHA-256 Checksums
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: |
+          cd dist
+          sha256sum *.tar.gz *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle-with-checksums
+          path: dist/*

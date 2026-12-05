@@ -1,27 +1,44 @@
-*~
+# Build outputs
+/target/
+*.rs.bk
+*.pdb
+
+# Local release artifacts and working archives
+/artifacts/
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+
+# Temporary upstream checkouts and scratch data
+/.tmp/
+/upstream/
+*.tmp
+*.log
+*.pml
+*.dmp
+
+# Local workspace files
+*.local
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Python cache from developer helper scripts
+__pycache__/
 *.py[cod]
-*.exe
-*.asc
-venv*/
-.cache/
-.mypy_cache/
-.tox
-.coverage*
-reports/
-.scannerwork/
-
-# PyPI packaging
-/build/
-/dist/
-*.egg-info/
-*.egg
-
-# Snap packaging
-/parts/
-/prime/
-/snap/
-/stage/
-/ssh-audit_*.snap
-
-# Your local server config
-servers.txt
+.pytest_cache/

@@ -1,0 +1,3897 @@
+{
+  "metadata": {
+    "source_repository": "https://github.com/jtesta/ssh-audit",
+    "license": "MIT",
+    "copyright": [
+      "Copyright (C) 2017-2026 Joe Testa (jtesta@positronsecurity.com)",
+      "Copyright (C) 2017 Andris Raugulis (moo@arthepsy.eu)"
+    ],
+    "upstream_version": "v3.9.0",
+    "upstream_commit": "dbf8b696331925ce7d4dbf72cb93faf3968397aa"
+  },
+  "fail_unknown": "using unknown algorithm",
+  "kex": [
+    {
+      "name": "Curve25519SHA256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "curve25519-sha256",
+      "versions": [
+        "7.4,d2018.76"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": [
+        "default key exchange from OpenSSH 7.4 to 8.9"
+      ]
+    },
+    {
+      "name": "curve25519-sha256@libssh.org",
+      "versions": [
+        "6.4,d2013.62,l10.6.0"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": [
+        "default key exchange from OpenSSH 6.5 to 7.3"
+      ]
+    },
+    {
+      "name": "curve448-sha512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "curve448-sha512@libssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group14-sha1",
+      "versions": [
+        "3.9,d0.53,l10.6.0"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group14-sha224@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group14-sha256",
+      "versions": [
+        "7.3,d2016.73"
+      ],
+      "fail": [],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group14-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group15-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group15-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group15-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group15-sha512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group16-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group16-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group16-sha512",
+      "versions": [
+        "7.3,d2016.73"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group16-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group17-sha512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman_group17-sha512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group18-sha512",
+      "versions": [
+        "7.3"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group18-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group1-sha1",
+      "versions": [
+        "2.3.0,d0.28,l10.2",
+        "6.6",
+        "6.9"
+      ],
+      "fail": [
+        "using small 1024-bit modulus",
+        "vulnerable to the Logjam attack: https://en.wikipedia.org/wiki/Logjam_(computer_security)",
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": [
+        "removed in OpenSSH 6.9: https://www.openssh.com/txt/release-6.9"
+      ]
+    },
+    {
+      "name": "diffie-hellman-group1-sha256",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha1",
+      "versions": [
+        "2.3.0",
+        "6.6",
+        null
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha224@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha256",
+      "versions": [
+        "4.4"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-nistp256-kyber-512r3-sha256-d00@openquantumsafe.org",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ecdh-nistp384-kyber-768r3-sha384-d00@openquantumsafe.org",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ecdh-nistp521-kyber-1024r3-sha512-d00@openquantumsafe.org",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.2.840.10045.3.1.1",
+      "versions": [],
+      "fail": [
+        "using small ECC modulus",
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.2.840.10045.3.1.7",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.10",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.16",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.1",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.26",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.27",
+      "versions": [],
+      "fail": [
+        "using small ECC modulus",
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.33",
+      "versions": [],
+      "fail": [
+        "using small ECC modulus",
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.34",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.35",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.36",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.37",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-1.3.132.0.38",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-4MHB+NBt3AlaSRQ7MnB4cg==",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-5pPrSUQtIaTjUSt5VZNBjg==",
+      "versions": [],
+      "fail": [
+        "using small ECC modulus",
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-9UzNcgwTlEnSCECZa7V1mw==",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-brainpoolp256r1@genua.de",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-brainpoolp384r1@genua.de",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-brainpoolp521r1@genua.de",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-curve25519",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-D3FefCjYoJ/kfXgAyLddYA==",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-h/SsxnLCtRBh7I9ATyeB3A==",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-m/FtSAmrV4j/Wy6RVUaK7A==",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-mNVwCXAoS1HGmHpLvBC94w==",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistb233",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistb409",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistk163",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistk233",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistk283",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistk409",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistp192",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistp224",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistp256",
+      "versions": [
+        "5.7,d2013.62,l10.6.0"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistp384",
+      "versions": [
+        "5.7,d2013.62"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistp521",
+      "versions": [
+        "5.7,d2013.62"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-nistt571",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-qCbG5Cn/jjsZ7nBeR7EnOA==",
+      "versions": [],
+      "fail": [
+        "using small ECC modulus",
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-qcFQaMAMGhTziMT0z+Tuzw==",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-VqBg4QRPjxx1EXZdV0GdWQ==",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-wiRIU8TKjMZ418sMqlqtvQ==",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdh-sha2-zD/b3hu/71952ArpUG4OjQ==",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecmqv-sha2",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "ext-info-c",
+      "versions": [
+        "7.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "pseudo-algorithm that denotes the peer supports RFC8308 extensions"
+      ]
+    },
+    {
+      "name": "ext-info-s",
+      "versions": [
+        "9.6"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "pseudo-algorithm that denotes the peer supports RFC8308 extensions"
+      ]
+    },
+    {
+      "name": "kex-strict-c-v00@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "pseudo-algorithm that denotes the peer supports a stricter key exchange method as a counter-measure to the Terrapin attack (CVE-2023-48795)"
+      ]
+    },
+    {
+      "name": "kex-strict-s-v00@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "pseudo-algorithm that denotes the peer supports a stricter key exchange method as a counter-measure to the Terrapin attack (CVE-2023-48795)"
+      ]
+    },
+    {
+      "name": "gss-13.3.132.0.10-sha256-*",
+      "versions": [],
+      "fail": [
+        "using unknown algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-curve25519-sha256-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-curve448-sha512-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-gex-sha1-*",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-gex-sha256-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group14-sha1-*",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group14-sha256-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group15-sha512-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group16-sha512-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group17-sha512-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group18-sha512-*",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-group1-sha1-*",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus",
+        "vulnerable to the Logjam attack: https://en.wikipedia.org/wiki/Logjam_(computer_security)",
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-nistp256-sha256-*",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-nistp384-sha256-*",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-nistp384-sha384-*",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "gss-nistp521-sha512-*",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoCurve25519SHA256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoDH14SHA1",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoDH1SHA1",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus",
+        "vulnerable to the Logjam attack: https://en.wikipedia.org/wiki/Logjam_(computer_security)",
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoECDH256",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoECDH384",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexAlgoECDH521",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "kexguess2@matt.ucc.asn.au",
+      "versions": [
+        "d2013.57"
+      ],
+      "fail": [],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "m383-sha384@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "m511-sha512@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "mlkem768x25519-sha256",
+      "versions": [
+        "9.9"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "default key exchange since OpenSSH 10.0",
+        "hybrid key exchange based on post-quantum resistant algorithm and proven conventional X25519 algorithm"
+      ]
+    },
+    {
+      "name": "mlkem768nistp256-sha256",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": [
+        "hybrid key exchange based on post-quantum resistant algorithm and a suspected back-doored NIST P-curve"
+      ]
+    },
+    {
+      "name": "mlkem1024nistp384-sha384",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": [
+        "hybrid key exchange based on post-quantum resistant algorithm and a suspected back-doored NIST P-curve"
+      ]
+    },
+    {
+      "name": "rsa1024-sha1",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus",
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "rsa2048-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength",
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "sm2kep-sha2-nistp256",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency",
+        "using untrusted algorithm developed in secret by a government entity"
+      ],
+      "warn": [
+        "does not provide protection against post-quantum attacks"
+      ],
+      "info": []
+    },
+    {
+      "name": "sntrup4591761x25519-sha512@tinyssh.org",
+      "versions": [
+        "8.0",
+        "8.4"
+      ],
+      "fail": [],
+      "warn": [
+        "using experimental algorithm"
+      ],
+      "info": [
+        "the sntrup4591761 algorithm was withdrawn, as it may not provide strong post-quantum security"
+      ]
+    },
+    {
+      "name": "sntrup761x25519-sha512",
+      "versions": [
+        "9.9"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "default key exchange in OpenSSH 9.9",
+        "hybrid key exchange based on post-quantum resistant algorithm and proven conventional X25519 algorithm"
+      ]
+    },
+    {
+      "name": "sntrup761x25519-sha512@openssh.com",
+      "versions": [
+        "8.5"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "default key exchange from OpenSSH 9.0 to 9.8",
+        "hybrid key exchange based on post-quantum resistant algorithm and proven conventional X25519 algorithm"
+      ]
+    },
+    {
+      "name": "x25519-kyber-512r3-sha256-d00@amazon.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x25519-kyber512-sha512@aws.amazon.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    }
+  ],
+  "key": [
+    {
+      "name": "dsa2048-sha224@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength"
+      ],
+      "info": []
+    },
+    {
+      "name": "dsa2048-sha256@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "2048-bit modulus only provides 112-bits of symmetric strength"
+      ],
+      "info": []
+    },
+    {
+      "name": "dsa3072-sha256@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-1.3.132.0.10-cert-v01@openssh.com",
+      "versions": [],
+      "fail": [
+        "using unknown algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-1.3.132.0.10",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-curve25519",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistb233",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistb409",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistk163",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistk233",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistk283",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistk409",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp224",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp192",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency",
+        "using small ECC modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp256",
+      "versions": [
+        "5.7,d2013.62,l10.6.4"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "versions": [
+        "5.7"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp384",
+      "versions": [
+        "5.7,d2013.62,l10.6.4"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "versions": [
+        "5.7"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp521",
+      "versions": [
+        "5.7,d2013.62,l10.6.4"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "versions": [
+        "5.7"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ecdsa-sha2-nistt571",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "eddsa-e382-shake256@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "eddsa-e521-shake256@libassh.org",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "mldsa-44",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 2 (at least as hard to break as SHA256)"
+      ]
+    },
+    {
+      "name": "mldsa-65",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 3 (at least as hard to break as AES-192)"
+      ]
+    },
+    {
+      "name": "mldsa-87",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 5 (at least as hard to break as AES-256)"
+      ]
+    },
+    {
+      "name": "null",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "pgp-sign-dss",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "pgp-sign-rsa",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "rsa-sha2-256",
+      "versions": [
+        "7.2,d2020.79"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "rsa-sha2-256-cert-v01@openssh.com",
+      "versions": [
+        "7.8"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "rsa-sha2-512",
+      "versions": [
+        "7.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "rsa-sha2-512-cert-v01@openssh.com",
+      "versions": [
+        "7.8"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "versions": [
+        "8.2"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "sk-ecdsa-sha2-nistp256@openssh.com",
+      "versions": [
+        "8.2"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "sk-ssh-ed25519-cert-v01@openssh.com",
+      "versions": [
+        "8.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "sk-ssh-ed25519@openssh.com",
+      "versions": [
+        "8.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "spi-sign-rsa",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "spki-sign-dss",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "spki-sign-rsa",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-dsa",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ssh-dss",
+      "versions": [
+        "2.1.0,d0.28,l10.2",
+        "6.9"
+      ],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "ssh-dss-cert-v00@openssh.com",
+      "versions": [
+        "5.4",
+        "6.9"
+      ],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "ssh-dss-cert-v01@openssh.com",
+      "versions": [
+        "5.6",
+        "6.9"
+      ],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "ssh-dss-sha224@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-dss-sha256@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-dss-sha384@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-dss-sha512@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-ed25519",
+      "versions": [
+        "6.5,d2020.79,l10.7.0"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-ed25519-cert-v01@openssh.com",
+      "versions": [
+        "6.5"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-ed448",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-ed448-cert-v01@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "ssh-gost2001",
+      "versions": [],
+      "fail": [
+        "using untrusted algorithm developed in secret by a government entity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-gost2012-256",
+      "versions": [],
+      "fail": [
+        "using untrusted algorithm developed in secret by a government entity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-gost2012-512",
+      "versions": [],
+      "fail": [
+        "using untrusted algorithm developed in secret by a government entity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-mldsa-44",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 2 (at least as hard to break as SHA256)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa-65",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 3 (at least as hard to break as AES-192)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa-87",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 5 (at least as hard to break as AES-256)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa44",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 2 (at least as hard to break as SHA256)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa44-ed25519@openssh.com",
+      "versions": [
+        "10.4"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 2 (at least as hard to break as SHA256)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa65",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 3 (at least as hard to break as AES-192)"
+      ]
+    },
+    {
+      "name": "ssh-mldsa87",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "rated at NIST PQC level 5 (at least as hard to break as AES-256)"
+      ]
+    },
+    {
+      "name": "ssh-rsa1",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa",
+      "versions": [
+        "2.5.0,d0.28,l10.2"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": [
+        "deprecated in OpenSSH 8.8: https://www.openssh.com/txt/release-8.8"
+      ]
+    },
+    {
+      "name": "ssh-rsa-cert-v00@openssh.com",
+      "versions": [
+        "5.4",
+        "6.9"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": [
+        "removed in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "ssh-rsa-cert-v01@openssh.com",
+      "versions": [
+        "5.6"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": [
+        "deprecated in OpenSSH 8.8: https://www.openssh.com/txt/release-8.8"
+      ]
+    },
+    {
+      "name": "ssh-rsa-sha224@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa-sha2-256",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa-sha2-512",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-rsa-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-xmss-cert-v01@openssh.com",
+      "versions": [
+        "7.7"
+      ],
+      "fail": [
+        "using experimental algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ssh-xmss@openssh.com",
+      "versions": [
+        "7.7"
+      ],
+      "fail": [
+        "using experimental algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+      "versions": [
+        "8.3"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "versions": [
+        "10.3"
+      ],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-ecdsa-sha2-1.3.132.0.10",
+      "versions": [],
+      "fail": [
+        "using unknown algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-ecdsa-sha2-nistp256",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-ecdsa-sha2-nistp384",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-ecdsa-sha2-nistp521",
+      "versions": [],
+      "fail": [
+        "using elliptic curves that are suspected as being backdoored by the U.S. National Security Agency"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-rsa2048-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss-sha1",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus",
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss-sha224@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss-sha256@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss-sha384@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-dss-sha512@ssh.com",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha1",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha224@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-sign-rsa-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "x509v3-ssh-dss",
+      "versions": [],
+      "fail": [
+        "using small 1024-bit modulus"
+      ],
+      "warn": [
+        "using weak random number generator could reveal the key"
+      ],
+      "info": []
+    },
+    {
+      "name": "x509v3-ssh-rsa",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": [
+        "deprecated in OpenSSH 8.8: https://www.openssh.com/txt/release-8.8"
+      ]
+    }
+  ],
+  "enc": [
+    {
+      "name": "3des-cbc",
+      "versions": [
+        "1.2.2,d0.28,l10.2",
+        "6.6",
+        null
+      ],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "3des-cfb",
+      "versions": [],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "3des-ctr",
+      "versions": [
+        "d0.52"
+      ],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "3des-ecb",
+      "versions": [],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "3des",
+      "versions": [],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "3des-ofb",
+      "versions": [],
+      "fail": [
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "AEAD_AES_128_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "AEAD_AES_256_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "AEAD_CAMELLIA_128_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "AEAD_CAMELLIA_256_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes128-cbc",
+      "versions": [
+        "2.3.0,d0.28,l10.2",
+        "6.6",
+        null
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "aes128-ctr",
+      "versions": [
+        "3.7,d0.52,l10.4.1"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes128-gcm",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes128-gcm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes128-ocb@libassh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "aes192-cbc",
+      "versions": [
+        "2.3.0,l10.2",
+        "6.6",
+        null
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "aes192-ctr",
+      "versions": [
+        "3.7,l10.4.1"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes192-gcm@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "aes256-cbc",
+      "versions": [
+        "2.3.0,d0.47,l10.2",
+        "6.6",
+        null
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "aes256-ctr",
+      "versions": [
+        "3.7,d0.52,l10.4.1"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes256-gcm",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes256-gcm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "arcfour128",
+      "versions": [
+        "4.2",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken RC4 cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "arcfour",
+      "versions": [
+        "2.1.0",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken RC4 cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "arcfour256",
+      "versions": [
+        "4.2",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken RC4 cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "blowfish-cbc",
+      "versions": [
+        "1.2.2,d0.28,l10.2",
+        "6.6,d0.52",
+        "7.1,d0.52"
+      ],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "blowfish-cfb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "blowfish-ctr",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "blowfish-ecb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "blowfish",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "blowfish-ofb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia128-cbc@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia128-cbc",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia128-ctr",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "camellia128-ctr@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "camellia192-cbc@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia192-cbc",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia192-ctr",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "camellia192-ctr@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "camellia256-cbc@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia256-cbc",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "camellia256-ctr",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "camellia256-ctr@openssh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cast128-12-cbc@ssh.com",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-cbc",
+      "versions": [
+        "2.1.0",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-12-cbc",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-12-cfb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-12-ecb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-12-ofb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-cfb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-ctr",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cast128-ecb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "cast128-ofb",
+      "versions": [],
+      "fail": [
+        "using weak & deprecated CAST cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "chacha20-poly1305",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "default cipher since OpenSSH 6.9"
+      ]
+    },
+    {
+      "name": "chacha20-poly1305@openssh.com",
+      "versions": [
+        "6.5,d2020.79"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "default cipher since OpenSSH 6.9"
+      ]
+    },
+    {
+      "name": "crypticore128@ssh.com",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "des-cbc",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des-cfb",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des-ecb",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des-ofb",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des-cbc-ssh1",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des-cbc@ssh.com",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "des",
+      "versions": [],
+      "fail": [
+        "using broken DES cipher"
+      ],
+      "warn": [
+        "using weak cipher mode",
+        "using small 64-bit block size"
+      ],
+      "info": []
+    },
+    {
+      "name": "grasshopper-ctr128",
+      "versions": [],
+      "fail": [
+        "using untrusted algorithm developed in secret by a government entity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "idea-cbc",
+      "versions": [],
+      "fail": [
+        "using deprecated IDEA cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "idea-cfb",
+      "versions": [],
+      "fail": [
+        "using deprecated IDEA cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "idea-ctr",
+      "versions": [],
+      "fail": [
+        "using deprecated IDEA cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "idea-ecb",
+      "versions": [],
+      "fail": [
+        "using deprecated IDEA cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "idea-ofb",
+      "versions": [],
+      "fail": [
+        "using deprecated IDEA cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "none",
+      "versions": [
+        "1.2.2,d2013.56,l10.2"
+      ],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "rijndael128-cbc",
+      "versions": [
+        "2.3.0",
+        "7.0"
+      ],
+      "fail": [
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "rijndael192-cbc",
+      "versions": [
+        "2.3.0",
+        "7.0"
+      ],
+      "fail": [
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "rijndael256-cbc",
+      "versions": [
+        "2.3.0",
+        "7.0"
+      ],
+      "fail": [
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "rijndael-cbc@lysator.liu.se",
+      "versions": [
+        "2.3.0",
+        "6.6",
+        "7.0"
+      ],
+      "fail": [
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in OpenSSH 7.0: https://www.openssh.com/txt/release-7.0"
+      ]
+    },
+    {
+      "name": "rijndael-cbc@ssh.com",
+      "versions": [],
+      "fail": [
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "seed-cbc@ssh.com",
+      "versions": [],
+      "fail": [
+        "using deprecated SEED cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "seed-ctr@ssh.com",
+      "versions": [],
+      "fail": [
+        "using deprecated SEED cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "serpent128-cbc",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "serpent128-ctr",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "serpent128-gcm@libassh.org",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "serpent192-cbc",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "serpent192-ctr",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "serpent256-cbc",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "serpent256-ctr",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "serpent256-gcm@libassh.org",
+      "versions": [],
+      "fail": [
+        "using deprecated Serpent cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish128-cbc",
+      "versions": [
+        "d0.47",
+        "d2014.66"
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in Dropbear SSH 2015.67"
+      ]
+    },
+    {
+      "name": "twofish128-ctr",
+      "versions": [
+        "d2015.68"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish128-gcm@libassh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish192-cbc",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "twofish192-ctr",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish256-cbc",
+      "versions": [
+        "d0.47",
+        "d2014.66"
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in Dropbear SSH 2015.67"
+      ]
+    },
+    {
+      "name": "twofish256-ctr",
+      "versions": [
+        "d2015.68"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish256-gcm@libassh.org",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish-cbc",
+      "versions": [
+        "d0.28",
+        "d2014.66"
+      ],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": [
+        "disabled in Dropbear SSH 2015.67"
+      ]
+    },
+    {
+      "name": "twofish-cfb",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "twofish-ctr",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "twofish-ecb",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "twofish-ofb",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using weak cipher mode"
+      ],
+      "info": []
+    }
+  ],
+  "mac": [
+    {
+      "name": "AEAD_AES_128_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "AEAD_AES_256_GCM",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes128-gcm",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "aes256-gcm",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-3des",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using broken & deprecated 3DES cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-aes",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-blowfish",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using weak & deprecated Blowfish cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-des",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using broken DES cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-rijndael",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm",
+        "using deprecated & non-standardized Rijndael cipher"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "cbcmac-twofish",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "chacha20-poly1305@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "crypticore-mac@ssh.com",
+      "versions": [],
+      "fail": [
+        "using unproven algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-md5",
+      "versions": [
+        "2.1.0,d0.28",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken MD5 hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-md5-96",
+      "versions": [
+        "2.5.0",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken MD5 hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-md5-96-etm@openssh.com",
+      "versions": [
+        "6.2",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken MD5 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-md5-etm@openssh.com",
+      "versions": [
+        "6.2",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken MD5 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-ripemd160",
+      "versions": [
+        "2.5.0",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using deprecated RIPEMD hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-ripemd160-96",
+      "versions": [],
+      "fail": [
+        "using deprecated RIPEMD hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode",
+        "using small 64-bit tag size"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-ripemd160-etm@openssh.com",
+      "versions": [
+        "6.2",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using deprecated RIPEMD hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-ripemd160@openssh.com",
+      "versions": [
+        "2.1.0",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using deprecated RIPEMD hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-ripemd",
+      "versions": [],
+      "fail": [
+        "using deprecated RIPEMD hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha1",
+      "versions": [
+        "2.1.0,d0.28,l10.2"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha1-96",
+      "versions": [
+        "2.5.0,d0.47",
+        "6.6",
+        "7.1"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha1-96-etm@openssh.com",
+      "versions": [
+        "6.2",
+        "6.6",
+        null
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-sha1-96@openssh.com",
+      "versions": [],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [
+        "using small 64-bit tag size",
+        "using encrypt-and-MAC mode"
+      ],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "hmac-sha1-etm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [
+        "using broken SHA-1 hash algorithm"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-224",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using small 64-bit tag size",
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha224@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-256",
+      "versions": [
+        "5.9,d2013.56,l10.7.0"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-256-96",
+      "versions": [
+        "5.9",
+        "6.0"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": [
+        "removed since OpenSSH 6.1, removed from specification"
+      ]
+    },
+    {
+      "name": "hmac-sha2-256-96-etm@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using small 96-bit tag size"
+      ],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "hmac-sha2-256-etm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-384",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-512",
+      "versions": [
+        "5.9,d2013.56,l10.7.0"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-512-96",
+      "versions": [
+        "5.9",
+        "6.0"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": [
+        "removed since OpenSSH 6.1, removed from specification"
+      ]
+    },
+    {
+      "name": "hmac-sha2-512-96-etm@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using small 96-bit tag size"
+      ],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "hmac-sha2-512-etm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "hmac-sha256-2@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha256-96@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode",
+        "using small 64-bit tag size"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha256-96",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode",
+        "using small 64-bit tag size"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha256@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha2-56",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using small 64-bit tag size",
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha3-224",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha3-256",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha3-384",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha3-512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha384@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha512@ssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-sha512",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "hmac-whirlpool",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "md5",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "md5-8",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "none",
+      "versions": [
+        "d2013.56"
+      ],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ripemd160",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "ripemd160-8",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "sha1",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "sha1-8",
+      "versions": [],
+      "fail": [
+        "no encryption/integrity"
+      ],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "umac-128",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "umac-128-etm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [],
+      "info": []
+    },
+    {
+      "name": "umac-128@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": []
+    },
+    {
+      "name": "umac-32@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode",
+        "using small 64-bit tag size"
+      ],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    },
+    {
+      "name": "umac-64-etm@openssh.com",
+      "versions": [
+        "6.2"
+      ],
+      "fail": [],
+      "warn": [
+        "using small 64-bit tag size"
+      ],
+      "info": []
+    },
+    {
+      "name": "umac-64@openssh.com",
+      "versions": [
+        "4.7"
+      ],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode",
+        "using small 64-bit tag size"
+      ],
+      "info": []
+    },
+    {
+      "name": "umac-96@openssh.com",
+      "versions": [],
+      "fail": [],
+      "warn": [
+        "using encrypt-and-MAC mode"
+      ],
+      "info": [
+        "despite the @openssh.com tag, this was never implemented in OpenSSH"
+      ]
+    }
+  ]
+}
