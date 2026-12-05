@@ -1,7 +1,5 @@
 # ssh-audit-rs — порт `ssh-audit` на Rust
 
-[![Downloads](https://img.shields.io/github/downloads/pintortiedt926-cyber/ssh-audit-rust/total?label=Downloads&color=green)](https://github.com/pintortiedt926-cyber/ssh-audit-rust/releases)
-
 [English](README.md) | **Русский**
 
 Автономный нативный инструмент **аудита конфигураций SSH-серверов и SSH-клиентов** (`ssh-audit` / `ssh-audit.exe` + библиотека `ssh_audit_rs`), переписанный с Python на **Rust** без runtime-зависимостей от Python, внешнего `ssh` и системного OpenSSL.
@@ -256,3 +254,5 @@ python3 scripts/bench_compare.py \
 ## Лицензия
 
 MIT License — см. [LICENSE](LICENSE) и [UPSTREAM.md](UPSTREAM.md).
+
+[![Downloads](https://img.shields.io/github/downloads/pintortiedt926-cyber/ssh-audit-rust/total?label=Downloads&color=green)](https://github.com/pintortiedt926-cyber/ssh-audit-rust/releases)
